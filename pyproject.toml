@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pacekeeper"
+name = "pacekeeper-py"
 version = "0.1.0"
 description = "Pace outgoing asyncio calls under rolling-window and concurrency limits, per key, with Retry-After pauses."
 readme = "README.md"

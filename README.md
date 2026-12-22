@@ -1,4 +1,4 @@
-# pacekeeper
+# pacekeeper-py
 
 Pace outgoing asyncio calls so your program stays under a remote service's
 rate limit.
@@ -15,8 +15,10 @@ the JavaScript package
 [`@iebraheem/pacekeeper`](https://github.com/i-ebraheem/pacekeeper).
 
 ```sh
-pip install pacekeeper
+pip install pacekeeper-py
 ```
+
+The package is `pacekeeper-py`; the module you import is `pacekeeper`.
 
 ## Quick start
 
