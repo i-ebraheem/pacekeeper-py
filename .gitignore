@@ -1,0 +1,25 @@
+# environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+
+# build and test output
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+
+# local env and credentials
+.env
+.env.*
+.pypirc
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
