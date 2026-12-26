@@ -14,6 +14,10 @@ The tests run on a virtual-time event loop (`tests/helpers.py`), so they check
 exact start times without waiting. `tests/test_properties.py` runs random
 programs against the guarantees in the README.
 
+New to the project? Open `docs/onboarding/index.html` in a browser: it explains
+the code line by line. When you change code it explains, update its notes in the
+same change; see [docs/onboarding](docs/onboarding/README.md).
+
 ## Releasing
 
 1. Set `version` in `pyproject.toml`, run `uv lock`, and add a `CHANGELOG.md` entry.
