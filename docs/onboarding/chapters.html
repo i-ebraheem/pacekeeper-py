@@ -1,0 +1,172 @@
+<!-- Hand-written chapters. data-about lists the files a chapter describes: when one changes, the build asks you to reread it. -->
+<section id="home" data-title="Start" data-about="">
+<div class="hero"><div>
+<h1>Every call waits for its turn.</h1>
+<p>Welcome to the team. This guide takes you from "what is this?" to understanding every line of pacekeeper, the Python library that keeps programs under a server's speed limit.</p>
+<p><a class="pri" href="#/c/problem">Start the warm-up</a><a class="ghost" href="#/c/playground">Or play with it first</a></p>
+<div class="facts"><span><b>{{FILES}}</b>files</span><span><b>{{LINES}}</b>lines of code</span><span><b>{{NOTES}}</b>explanations</span><span><b>{{TESTS}}</b>test blocks</span></div>
+<svg viewBox="0 0 980 190" role="img" aria-label="Runners start two at a time on a running track">
+<g stroke="#fff7ec" stroke-opacity=".5" stroke-width="3" fill="none"><path d="M0 20H980M0 70H980M0 120H980M0 170H980"/></g>
+<path d="M210 8V182" stroke="#ffd23f" stroke-width="8"/>
+<g fill="#fff7ec"><circle cx="150" cy="45" r="14"/><circle cx="150" cy="95" r="14"/><circle cx="150" cy="145" r="14"/><circle cx="105" cy="45" r="14" opacity=".75"/><circle cx="105" cy="95" r="14" opacity=".75"/><circle cx="105" cy="145" r="14" opacity=".75"/><circle cx="60" cy="45" r="14" opacity=".5"/><circle cx="60" cy="95" r="14" opacity=".5"/><circle cx="60" cy="145" r="14" opacity=".5"/></g>
+<g fill="#ffd23f"><circle cx="420" cy="45" r="14"><animateMotion dur="6s" repeatCount="indefinite" path="M-190 0H600"/></circle><circle cx="420" cy="95" r="14"><animateMotion dur="6s" repeatCount="indefinite" path="M-190 0H600"/></circle><circle cx="700" cy="45" r="14"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="M-470 0H320"/></circle><circle cx="700" cy="145" r="14"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="M-470 0H320"/></circle></g>
+</svg>
+</div></div>
+<div class="page">
+<h2>Your training plan</h2>
+<p class="lead">Go from top to bottom. The page remembers what you finished, in this browser only. It works without the internet.</p>
+<div class="courses"></div>
+<h3>How to read the code pages</h3>
+<p>The explanation is on the left and the real code on the right. Yellow labels point at one single line. In the test files, the name of each test is its explanation.</p>
+<p>The README, the changelog and similar texts are not repeated here. You can read those directly.</p>
+</div>
+</section>
+
+<section id="problem" data-title="The problem" data-about="src/pacekeeper/_window.py">
+<h2>Servers have a speed limit</h2>
+<p class="lead">A program can ask a server for data. Each question is a <b>request</b>. Many servers say: at most this many requests per second.</p>
+<p>If you send too many, the server refuses with the number <b>429</b>, which means "too many requests". Sometimes it adds a line called <code>Retry-After: 30</code>: come back in 30 seconds. If you ignore that, you may be blocked.</p>
+<p>pacekeeper stands between your program and the server. You hand it your calls, and it starts each one at the right moment.</p>
+<h3>Why simple counting is not enough</h3>
+<p>The obvious idea is to count per second on the clock: 10 in this second, 10 in the next. That has a hole in it.</p>
+<figure class="scroll"><svg viewBox="0 0 900 300" style="min-width:640px" role="img" aria-label="A fixed window lets eight starts through in a short time, a rolling window does not">
+<text x="0" y="22" font-size="19" font-weight="600">Counting per clock second, limit 4</text>
+<rect x="0" y="40" width="440" height="60" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="450" y="40" width="440" height="60" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<rect x="340" y="34" width="220" height="72" rx="8" fill="var(--stop)" opacity=".18"/>
+<g fill="var(--stop)"><circle cx="360" cy="70" r="9"/><circle cx="383" cy="70" r="9"/><circle cx="406" cy="70" r="9"/><circle cx="429" cy="70" r="9"/><circle cx="466" cy="70" r="9"/><circle cx="489" cy="70" r="9"/><circle cx="512" cy="70" r="9"/><circle cx="535" cy="70" r="9"/></g>
+<text x="340" y="130" font-size="17">8 starts in half a second: the server refuses</text>
+<text x="0" y="182" font-size="19" font-weight="600">Rolling window, limit 4</text>
+<rect x="0" y="200" width="890" height="60" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<rect x="350" y="194" width="440" height="72" rx="8" fill="var(--go)" opacity=".18"/>
+<g fill="var(--go)"><circle cx="360" cy="230" r="9"/><circle cx="383" cy="230" r="9"/><circle cx="406" cy="230" r="9"/><circle cx="429" cy="230" r="9"/><circle cx="800" cy="230" r="9"/><circle cx="823" cy="230" r="9"/><circle cx="846" cy="230" r="9"/><circle cx="869" cy="230" r="9"/></g>
+<text x="350" y="290" font-size="17">Any second you look at has at most 4</text>
+</svg><figcaption>Both rows obey "4 per second" on paper. Only the rolling window obeys it in every second you could pick.</figcaption></figure>
+<p>pacekeeper uses the rolling window. The code for it is surprisingly short: <a href="#/f/src/pacekeeper/_window.py">_window.py</a>.</p>
+</section>
+
+<section id="playground" data-title="Playground" data-about="src/pacekeeper/_lane.py">
+<h2>Play with one lane</h2>
+<p class="lead">Each runner is one call. They wait at the gate until the rules let them go.</p>
+<div id="sim" class="panel sim"></div>
+<h3>Things to try</h3>
+<ol class="steps">
+<li>Send 10 calls and watch the light box on the timeline. It never holds more starts than the limit.</li>
+<li>Set "Max running at once" to 1. Now the window has room, but calls still wait. These are two separate rules.</li>
+<li>While calls are waiting, send an urgent one. It goes to the front, but it does not interrupt a running call.</li>
+<li>Press "Server says 429". The gate turns red. Calls already running continue.</li>
+</ol>
+<p>This is a small model for learning. It follows the same three rules as the real code, which you will read in <a href="#/f/src/pacekeeper/_lane.py">_lane.py</a>.</p>
+</section>
+
+<section id="map" data-title="The map" data-about="src/pacekeeper/__init__.py src/pacekeeper/_pacer.py src/pacekeeper/_lane.py">
+<h2>The map</h2>
+<p class="lead">The code is built in layers. A file uses only files from lower layers. So you can understand the bottom without knowing the top.</p>
+<div class="layers">
+<div class="layer"><b>Front door</b><div class="chips"><a class="chip" href="#/f/src/pacekeeper/__init__.py">__init__.py</a></div></div>
+<div class="layer"><b>Front desk</b><div class="chips"><a class="chip" href="#/f/src/pacekeeper/_pacer.py">_pacer.py</a></div></div>
+<div class="layer"><b>Engine</b><div class="chips"><a class="chip" href="#/f/src/pacekeeper/_lane.py">_lane.py</a></div></div>
+<div class="layer"><b>Small parts</b><div class="chips"><a class="chip" href="#/f/src/pacekeeper/_window.py">_window.py</a><a class="chip" href="#/f/src/pacekeeper/_queue.py">_queue.py</a><a class="chip" href="#/f/src/pacekeeper/_events.py">_events.py</a><a class="chip" href="#/f/src/pacekeeper/_options.py">_options.py</a><a class="chip" href="#/f/src/pacekeeper/_detect.py">_detect.py</a><a class="chip" href="#/f/src/pacekeeper/_errors.py">_errors.py</a></div></div>
+</div>
+<h3>One pacer, many lanes</h3>
+<p>You usually talk to several servers. Each one gets a <b>key</b>, and each key gets its own <b>lane</b> with its own limit. A slow lane never holds up another.</p>
+<figure class="scroll"><svg viewBox="0 0 900 250" style="min-width:640px" role="img" aria-label="Your code calls the pacer, which has one lane per key, each leading to one server">
+<g font-size="17"><rect x="4" y="90" width="150" height="70" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="79" y="131" text-anchor="middle">Your code</text>
+<rect x="230" y="70" width="120" height="110" rx="10" fill="var(--track2)"/><text x="290" y="131" text-anchor="middle" style="fill:#fff">Pacer</text>
+<g fill="var(--soft)" stroke="var(--track)" stroke-width="2"><rect x="430" y="10" width="210" height="60" rx="10"/><rect x="430" y="95" width="210" height="60" rx="10"/><rect x="430" y="180" width="210" height="60" rx="10"/></g>
+<text x="535" y="46" text-anchor="middle">lane: api.github.com</text><text x="535" y="131" text-anchor="middle">lane: maps.example</text><text x="535" y="216" text-anchor="middle">lane: no key given</text>
+<g fill="none" stroke="var(--mut)" stroke-width="3"><path d="M154 125H230M350 125H430M350 110C390 110 390 40 430 40M350 140C390 140 390 210 430 210M640 40H740M640 125H740M640 210H740"/></g>
+<text x="755" y="46">GitHub</text><text x="755" y="131">Maps</text><text x="755" y="216">Anything else</text></g></svg></figure>
+<h3>The folders</h3>
+<div class="scroll"><table><tr><th>Folder</th><th>What is inside</th></tr>
+<tr><td><code>src/pacekeeper/</code></td><td>The library itself. A name that starts with <code>_</code> is private</td></tr><tr><td><code>tests/</code></td><td>The tests, and an event loop where waiting takes no time</td></tr><tr><td><code>examples/</code></td><td>A complete program with httpx</td></tr><tr><td><code>.github/</code></td><td>What GitHub does on every push and release</td></tr><tr><td><code>docs/</code></td><td>This guide</td></tr>
+</table></div>
+</section>
+
+<section id="life" data-title="Life of one call" data-about="src/pacekeeper/_pacer.py src/pacekeeper/_lane.py">
+<h2>Follow one call</h2>
+<p class="lead">You write <code>await pacer.run(client.get, url)</code>. What happens inside? Step through it.</p>
+<div class="walk">
+<template data-title="Arrive"><h3>The front desk checks it</h3><p>Is this really a function? Are the options right? Is the pacer still open?</p><p>Then the pacer finds the lane for the key, or creates it.</p><p>Code: <code>_run_on</code> and <code>_lane_for</code> in <a href="#/f/src/pacekeeper/_pacer.py">_pacer.py</a></p></template>
+<template data-title="Join the queue"><h3>It gets a place in line</h3><p>Every call goes into the queue, even when it could start right now. The lane announces <code>Queued</code>. Then your task waits for its <b>slot</b>.</p><p>If the queue is full, the call is refused, or an older one has to leave.</p><p>Code: <code>run</code> in <a href="#/f/src/pacekeeper/_lane.py">_lane.py</a></p></template>
+<template data-title="Pass three gates"><h3>The pump looks at the front</h3><p>1. Is the key <b>not paused</b>?<br>2. Are <b>fewer than max_concurrent</b> calls running?<br>3. Does the <b>window</b> have room?</p><p>Three times yes, and the call is <b>granted</b> its slot. Otherwise it stays, and the lane sets an alarm for the next useful moment.</p><p>Code: <code>_pump</code> in <a href="#/f/src/pacekeeper/_lane.py">_lane.py</a></p></template>
+<template data-title="Wake up and run"><h3>Reserved, then real</h3><p>A granted call does not run at once. Its task first has to wake up. Until then the place in the window is only reserved. When the task wakes, the exact start time is written down and your function runs, in your own task.</p><p>Code: <code>_grant</code> and <code>_execute</code> in <a href="#/f/src/pacekeeper/_lane.py">_lane.py</a></p></template>
+<template data-title="Finish"><h3>First look, then answer</h3><p>The detector looks at the result. If the server said "too many", the lane pauses. Only then do you get your result.</p><p>So if you retry right away, the pause is already there.</p><p>Code: <code>_finish</code> in <a href="#/f/src/pacekeeper/_lane.py">_lane.py</a></p></template>
+<template data-title="Make room"><h3>The next one may go</h3><p>One call fewer is running, so the pump runs again. If nothing is left, the lane announces <code>Idle</code>. If nobody uses the key for a while, the lane is removed.</p><p>Code: <code>_reschedule</code> in <a href="#/f/src/pacekeeper/_lane.py">_lane.py</a></p></template>
+</div>
+<h3>Other ways to leave</h3>
+<p>A waiting call can also be cancelled, dropped from a full queue, cleared, or refused because the pacer closes. In all these cases it never runs, and the event <code>Done</code> has <code>duration=None</code>.</p>
+</section>
+
+<section id="ideas" data-title="Five big ideas" data-about="src/pacekeeper/_lane.py src/pacekeeper/_window.py tests/helpers.py">
+<h2>Five ideas that explain the code</h2>
+<p class="lead">Keep these in mind and the long file becomes easy.</p>
+<h3>1. There is one pump</h3>
+<p>Whenever something changes (a call arrives, a call ends, a pause ends, the alarm rings), the lane calls the same function. It starts everything that may start. The rules live in one place.</p>
+<h3>2. There is one alarm</h3>
+<p>A thousand waiting calls do not need a thousand timers. The lane works out the next moment when something can happen and sets one timer for it.</p>
+<figure class="scroll"><svg viewBox="0 0 900 200" style="min-width:640px" role="img" aria-label="Changes lead to the pump, the pump starts calls and sets the alarm, the alarm leads back to the pump">
+<g font-size="17"><g fill="var(--card)" stroke="var(--line)" stroke-width="2"><rect x="4" y="50" width="250" height="66" rx="10"/><rect x="620" y="6" width="270" height="60" rx="10"/><rect x="620" y="100" width="270" height="60" rx="10"/></g>
+<rect x="350" y="46" width="170" height="74" rx="12" fill="var(--track2)"/><text x="435" y="90" text-anchor="middle" font-size="22" style="fill:#fff">pump</text>
+<text x="129" y="80" text-anchor="middle">Something changed:</text><text x="129" y="102" text-anchor="middle">new call, end, pause</text><text x="755" y="42" text-anchor="middle">Start what is allowed</text><text x="755" y="136" text-anchor="middle">Set one alarm for later</text>
+<g fill="none" stroke="var(--track)" stroke-width="3"><path d="M254 83H340M520 70C570 70 570 36 612 36M520 96C570 96 570 130 612 130M755 160C755 200 435 200 435 128"/><path d="M332 76l10 7-10 7M604 29l10 7-10 7M604 123l10 7-10 7M428 136l7-10 7 10"/></g></g></svg></figure>
+<h3>3. Remember the change, then announce it</h3>
+<p>Listeners run at once and may call back into the lane. So the code first finishes changing its own state and only then speaks. When you edit this code, keep that order.</p>
+<h3>4. A place is reserved, then used</h3>
+<p>In asyncio, saying "you may go" and really going are two moments. If the program is busy in between, the start happens later than planned. So <a href="#/f/src/pacekeeper/_window.py">_window.py</a> first <b>reserves</b> a place and writes down the time only when the call truly begins.</p>
+<figure class="scroll"><svg viewBox="0 0 900 130" style="min-width:640px" role="img" aria-label="Reserve at grant time, busy program, commit at real start time"><g font-size="17"><path d="M20 70H880" stroke="var(--ink)" stroke-width="3"/><rect x="180" y="52" width="330" height="36" rx="8" fill="var(--wait)" opacity=".3"/><circle cx="180" cy="70" r="11" fill="var(--wait)"/><circle cx="510" cy="70" r="11" fill="var(--go)"/><circle cx="810" cy="70" r="11" fill="var(--track)"/><text x="180" y="38" text-anchor="middle">granted: reserve()</text><text x="345" y="110" text-anchor="middle">the program is busy</text><text x="510" y="38" text-anchor="middle">really starts: commit()</text><text x="810" y="38" text-anchor="middle">place is free</text><text x="660" y="110" text-anchor="middle">one full window, counted from here</text></g></svg></figure>
+<h3>5. Your function is a guest</h3>
+<p>It runs in your own task, so cancelling works as usual. Broken detectors and listeners are caught and reported, and the lane keeps working for everyone else.</p>
+</section>
+
+<section id="first-day" data-title="Your first change" data-about="pyproject.toml">
+<h2>Set up and change something</h2>
+<p class="lead">Do this before you read all the code. It is easier to understand something you can run.</p>
+<h3>Get it running</h3>
+<p>You need <a href="https://docs.astral.sh/uv/">uv</a>, a tool that installs Python packages. It can also install Python itself.</p>
+<pre class="sh">git clone https://github.com/i-ebraheem/pacekeeper-py.git
+cd pacekeeper-py
+uv sync          # install the tools
+uv run pytest    # run all tests</pre>
+<h3>Commands you will use</h3>
+<div class="scroll"><table><tr><th>Command</th><th>What it does</th></tr><tr><td><code>uv run pytest tests/test_units.py</code></td><td>Runs one test file</td></tr><tr><td><code>uv run pytest -k timeout</code></td><td>Runs tests with "timeout" in the name</td></tr><tr><td><code>uv run mypy</code></td><td>Finds type mistakes</td></tr><tr><td><code>uv run ruff check .</code></td><td>Finds suspicious code</td></tr><tr><td><code>uv run ruff format .</code></td><td>Formats all files</td></tr><tr><td><code>uv build</code></td><td>Creates the package in <code>dist/</code></td></tr></table></div>
+<h3>Three small labs</h3>
+<p>Break things on purpose, see which test notices, then undo it with <code>git restore src</code>.</p>
+<details class="lab"><summary>Lab 1: cheat the window</summary><p>In <a href="#/f/src/pacekeeper/_window.py">_window.py</a>, in <code>_prune</code>, use <code>self._interval / 2</code>. Run the tests. Which test names describe the broken promise?</p></details>
+<details class="lab"><summary>Lab 2: forget to give a place back</summary><p>In <a href="#/f/src/pacekeeper/_lane.py">_lane.py</a>, remove <code>self._window.release()</code> in <code>_abandon</code>. When would a real user notice this bug?</p></details>
+<details class="lab"><summary>Lab 3: write a detector</summary><p>Write a detector for a client that raises <code>SlowDown</code> with a field <code>wait_seconds</code>. Remember: <code>retry_after</code> returns seconds.</p><pre class="sh">class SlowDownDetector:
+    def is_remote_rate_limit(self, outcome):
+        return isinstance(outcome.error, SlowDown)
+
+    def retry_after(self, outcome):
+        return outcome.error.wait_seconds</pre></details>
+<h3>Before you open a pull request</h3>
+<ul><li>Add a test that fails without your change.</li><li>Run the tests, the type check and the lint.</li><li>If users will notice, update the README and the changelog.</li><li>If you changed explained code, update this guide too. Its README, next to this page, says how.</li></ul>
+</section>
+
+<section id="words" data-title="Word list" data-about="">
+<h2>Words you will meet</h2>
+<dl class="gloss">
+<div><dt>Call</dt><dd>One use of <code>run()</code>: your function plus its options.</dd></div>
+<div><dt>Key</dt><dd>A name for one destination, usually an API host.</dd></div>
+<div><dt>Lane</dt><dd>Everything the pacer remembers about one key. Users never see it.</dd></div>
+<div><dt>Start</dt><dd>The moment a call is let go. The limit counts starts, not running calls.</dd></div>
+<div><dt>Rolling window</dt><dd>The last second (or any interval), measured from now, not from the clock.</dd></div>
+<div><dt>Pump</dt><dd>The function that starts every waiting call that may start.</dd></div>
+<div><dt>Rate limit</dt><dd>A server's rule for how many requests it accepts.</dd></div>
+<div><dt>429</dt><dd>The HTTP status "too many requests".</dd></div>
+<div><dt>Retry-After</dt><dd>A header that says how long to wait.</dd></div>
+<div><dt>Quota</dt><dd>How many requests you have left until a reset.</dd></div>
+<div><dt>Detector</dt><dd>Code that recognises "too many requests" in a result.</dd></div>
+<div><dt>Outcome</dt><dd>How a call ended: a value or an error.</dd></div>
+<div><dt>Priority</dt><dd>A whole number. Higher goes first.</dd></div>
+<div><dt>Eviction</dt><dd>Forgetting a key that nobody used for a while.</dd></div>
+<div><dt>Idle</dt><dd>Nothing is waiting and nothing is running.</dd></div>
+<div><dt>Property test</dt><dd>A test that invents random cases and checks rules that must always hold.</dd></div>
+<div><dt>Coroutine</dt><dd>What you get when you call an <code>async def</code> function. It runs only when awaited.</dd></div>
+<div><dt>Task</dt><dd>A coroutine that asyncio is running. It can be cancelled.</dd></div>
+<div><dt>Event loop</dt><dd>The part of asyncio that decides which task runs next. Only one runs at a time.</dd></div>
+<div><dt>Future</dt><dd>An empty box for a result that will arrive later.</dd></div>
+<div><dt>Slot</dt><dd>In our code: the future a waiting call sleeps on.</dd></div>
+<div><dt>Grant</dt><dd>To tell a waiting call that it may go.</dd></div>
+</dl>
+</section>

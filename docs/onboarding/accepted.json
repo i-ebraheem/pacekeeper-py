@@ -1,0 +1,204 @@
+{
+ "files": {
+  "src/pacekeeper/_errors.py": [
+   "ff9c22e1ba",
+   "f8bdac3eec",
+   "3e3d146e31"
+  ],
+  "src/pacekeeper/_window.py": [
+   "9d69af3148",
+   "45cb7e8961",
+   "21b5035bd1",
+   "96e5f0260f",
+   "f88f94c9f7",
+   "6ffa661422",
+   "161faee11f",
+   "1872ed6b2e"
+  ],
+  "src/pacekeeper/_queue.py": [
+   "0b5ef29fbb",
+   "30f6291e25",
+   "0ee23f6ef0",
+   "93d88693c4",
+   "dcf07f9886",
+   "17849b8c9e",
+   "c4921dbd82"
+  ],
+  "src/pacekeeper/_events.py": [
+   "70146d5901",
+   "856b215bbf",
+   "6c48fa7f80",
+   "2e1d0d0eab",
+   "9fef070f61",
+   "c2a5643591",
+   "b25581ed00",
+   "baf0291afd",
+   "d0892b0ec5",
+   "117cf6695c",
+   "b10e9a0cd8",
+   "aabb2c8ccb"
+  ],
+  "src/pacekeeper/_detect.py": [
+   "97f5cc9198",
+   "f9ad5de71d",
+   "4f97fe0ce1",
+   "294ee19cc9",
+   "e9cc459682",
+   "a93af6bbe2",
+   "3e6e9e5d9d",
+   "6eb093a2da",
+   "8ef78e9a77",
+   "67c0e01767",
+   "8b6ca9e8b5",
+   "91d6c1493e",
+   "501d0368b2",
+   "154cabe795",
+   "b3b1d51d89",
+   "b686e65a29"
+  ],
+  "src/pacekeeper/_options.py": [
+   "e96ab519cf",
+   "7b5d809994",
+   "ec60665eb1",
+   "4161ed399d",
+   "0f26410c19",
+   "41b8224e6d",
+   "1183d36d51",
+   "6a1955a28d",
+   "b1e8333139"
+  ],
+  "src/pacekeeper/_lane.py": [
+   "c03866a325",
+   "3afc43b1b0",
+   "c70a56013e",
+   "1d40fa55ff",
+   "50f0b3aa8a",
+   "c0399f427e",
+   "6e19f8eaf3",
+   "c41b554211",
+   "9d9d877fc2",
+   "d9c1e8ad0f",
+   "b5767e044a",
+   "4fd8bfe9d5",
+   "bbbd38b1d6",
+   "1d649084c7",
+   "eefc82b184",
+   "fda642090d",
+   "69b66c9f6d",
+   "39065e5563",
+   "6f9d8ec005",
+   "e89ec9b035",
+   "106e7fab2d",
+   "a4982c4382",
+   "d7a4a52d73",
+   "8ae8e9bd83",
+   "a7ea49fcf4",
+   "597b1b8240",
+   "e6683263db",
+   "0dc6b4a9da",
+   "93403bc8b7",
+   "b54c3a28e4",
+   "f67372f72d",
+   "b8d68f71f5",
+   "91be4f38a1",
+   "8ba8b12afb",
+   "85eba8408c",
+   "9cd7275d23"
+  ],
+  "src/pacekeeper/_pacer.py": [
+   "b0bce08dce",
+   "5136b06307",
+   "33d38def48",
+   "6b054f58da",
+   "aecb85abae",
+   "cf7b40f7df",
+   "9656575552",
+   "ba354bd310",
+   "68a6fd065e",
+   "00e0e69ab0",
+   "228f566884",
+   "f1881a98bb",
+   "20b7b43077",
+   "0b22e5d03f",
+   "d00839c70b",
+   "918dcb5c66",
+   "f74e3a4aa8",
+   "d6da20390d",
+   "02f56fd6e0",
+   "c68e97de8f",
+   "8f72a61f81",
+   "05e4f11ce1",
+   "a5443b8126"
+  ],
+  "src/pacekeeper/__init__.py": [
+   "5f61e35a8a",
+   "88f0e6f664"
+  ],
+  "examples/httpx_client.py": [
+   "f6cd94b12f",
+   "1e7214429b",
+   "5c66365bad"
+  ],
+  "tests/helpers.py": [
+   "4bcc52aa21",
+   "3dc52b87e6",
+   "26db2e1dbc",
+   "c3315764be"
+  ],
+  "tests/conftest.py": [
+   "44d62399f7"
+  ],
+  "tests/test_units.py": [
+   "5b17568953"
+  ],
+  "tests/test_detect.py": [
+   "41cc5c9a72"
+  ],
+  "tests/test_pacer.py": [
+   "9016564512"
+  ],
+  "tests/test_properties.py": [
+   "19d7cbc4bf",
+   "e5c3da4c6d",
+   "7921f6dd39",
+   "ac5271185d",
+   "659bb36f57",
+   "88012ac55e",
+   "14c0727b91",
+   "6f71dbfe02",
+   "433cef7c58",
+   "eaebff1816",
+   "867b72536e"
+  ],
+  "pyproject.toml": [
+   "071c2699aa",
+   "630507470b",
+   "a4418471b2",
+   "03be1e2151",
+   "5166fb2e03",
+   "1197f8720e"
+  ],
+  ".github/workflows/ci.yml": [
+   "ad1ccfaa81",
+   "bd769febac"
+  ],
+  ".github/workflows/release.yml": [
+   "01b4571ea2",
+   "c6d045d238",
+   "39d322afd3"
+  ],
+  ".gitignore": [
+   "48d5c4494a"
+  ]
+ },
+ "chapters": {
+  "home": "e3b0c44298",
+  "problem": "73c8680883",
+  "playground": "e815098584",
+  "map": "f3fd4f46bf",
+  "life": "ed098f50bd",
+  "ideas": "d2aea75e7a",
+  "first-day": "998b79a5a2",
+  "words": "e3b0c44298"
+ }
+}

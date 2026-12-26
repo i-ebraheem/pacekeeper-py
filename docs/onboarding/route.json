@@ -1,0 +1,33 @@
+{
+  "id": "pacekeeper-py:",
+  "name": "pacekeeper training guide (Python)",
+  "bib": "PY",
+  "skip": ["README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "uv.lock", "src/pacekeeper/py.typed"],
+  "courses": [
+    {
+      "title": "Lap 1: the small parts",
+      "blurb": "Six files that each do one thing. Nothing here depends on the big ones.",
+      "files": ["src/pacekeeper/_errors.py", "src/pacekeeper/_window.py", "src/pacekeeper/_queue.py", "src/pacekeeper/_events.py", "src/pacekeeper/_detect.py", "src/pacekeeper/_options.py"]
+    },
+    {
+      "title": "Lap 2: the engine",
+      "blurb": "The lane and the pacer, where the small parts work together. Go slowly here.",
+      "files": ["src/pacekeeper/_lane.py", "src/pacekeeper/_pacer.py", "src/pacekeeper/__init__.py"]
+    },
+    {
+      "title": "Lap 3: using it",
+      "blurb": "A complete program you can copy from.",
+      "files": ["examples/httpx_client.py"]
+    },
+    {
+      "title": "Lap 4: the tests",
+      "blurb": "Each test name is a sentence about what the library promises.",
+      "files": ["tests/helpers.py", "tests/conftest.py", "tests/test_units.py", "tests/test_detect.py", "tests/test_pacer.py", "tests/test_properties.py"]
+    },
+    {
+      "title": "Lap 5: build and release",
+      "blurb": "How the code is checked, built and published.",
+      "files": ["pyproject.toml", ".github/workflows/ci.yml", ".github/workflows/release.yml", ".gitignore"]
+    }
+  ]
+}
