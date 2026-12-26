@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<button id="menu" aria-label="Open the contents" aria-expanded="false">☰</button>
+<aside id="side">
+  <a class="brand" href="#/"><span class="bib">{{BIB}}</span><span><b>pacekeeper</b><small>training guide</small></span></a>
+  <label class="find"><span class="vh">Search files, notes and code</span><input id="q" type="search" placeholder="Search notes and code  /"></label>
+  <div id="found" hidden></div>
+  <nav id="nav" aria-label="Contents"></nav>
+  <div class="foot"><button id="theme">Day / night</button><button id="reset">Reset progress</button></div>
+</aside>
+<main id="main" tabindex="-1"></main>
+{{CHAPTERS}}
+<script type="application/json" id="data">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>
